@@ -1,7 +1,8 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { House, MapPin } from "lucide-react";
-import { LngLatBounds, Map as MapLibreMap } from "maplibre-gl";
+import { LngLatBounds, Map as MapLibreMap, setWorkerUrl } from "maplibre-gl";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { addBasemap, baseStyle, lineCollection, setOverlay } from "./basemap";
@@ -53,6 +54,9 @@ import type { SandboxNodes } from "./useSandboxNodes";
 import type { WaterReach } from "./risingWater";
 import { waveFront } from "./waveFront";
 import { WaveFrontLayer } from "./WaveFrontLayer";
+
+// MapLibre 6 loads its worker as a separate file; the bundler must emit it and tell the map where it is.
+setWorkerUrl(workerUrl);
 
 // Before the pack or any Node says where the Region is, the map shows the whole world.
 const WORLD_VIEW = { center: [0, 20] as [number, number], zoom: 1 };

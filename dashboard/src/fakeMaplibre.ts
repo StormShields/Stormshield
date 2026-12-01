@@ -227,6 +227,8 @@ class FakeMarker {
 const maps: FakeMap[] = [];
 const markers: FakeMarker[] = [];
 
+export function setWorkerUrl() {}
+
 export const protocols: string[] = [];
 
 export function addProtocol(name: string) {
