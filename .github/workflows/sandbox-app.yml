@@ -38,7 +38,7 @@ jobs:
       matrix:
         include:
           - platform: macos-arm64
-            runner: macos-14
+            runner: macos-15
           - platform: windows-x64
             runner: windows-2022
     runs-on: ${{ matrix.runner }}
